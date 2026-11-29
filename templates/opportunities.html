@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="opportunities-page">
+
+    <div class="opportunities-heading">
+        <div>
+            <p class="section-label">CAREER OPPORTUNITIES</p>
+            <h1>Find Your Next Opportunity</h1>
+            <p class="page-description">
+                Discover internships and jobs that match your skills and career goals.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunities-grid">
+
+        {% for o in opportunities %}
+
+        <div class="opportunity-card">
+
+            <div class="card-top">
+                <span class="opportunity-type">
+                    {{ o.Type }}
+                </span>
+                <span class="opportunity-icon">💼</span>
+            </div>
+
+            <h2>{{ o.Role }}</h2>
+
+            <p class="company-location">
+                🏢 {{ o.Company_Name }}
+                <span> · </span>
+                📍 {{ o.Location }}
+            </p>
+
+            <p class="opportunity-description">
+                {{ o.Description }}
+            </p>
+
+            <div class="opportunity-details">
+                <div>
+                    <span class="detail-label">Stipend / Package</span>
+                    <strong>₹{{ o.Salary }}</strong>
+                </div>
+            </div>
+
+            <div class="card-footer">
+
+                {% if session.get('student_id') %}
+
+                <form method="POST"
+                      action="{{ url_for('apply', opportunity_id=o.Opportunity_ID) }}">
+                    <button type="submit" class="apply-button">
+                        Apply Now →
+                    </button>
+                </form>
+
+                {% else %}
+
+                <a href="{{ url_for('login') }}" class="apply-button">
+                    Login to Apply →
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-opportunities">
+            <h2>No opportunities available</h2>
+            <p>Please check again later for new internships and jobs.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

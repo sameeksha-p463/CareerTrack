@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="auth-page">
+    <div class="auth-info">
+        <span class="ct-tag">WELCOME BACK</span>
+        <h1>Your career journey continues here.</h1>
+        <p>
+            Sign in to explore opportunities, manage your applications
+            and stay updated with your placement progress.
+        </p>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Explore opportunities</strong>
+                <p>Discover internships and jobs.</p>
+            </div>
+        </div>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Track applications</strong>
+                <p>Stay informed about your progress.</p>
+            </div>
+        </div>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Get notifications</strong>
+                <p>Receive important application updates.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-logo">💼 CareerTrack</div>
+
+        <h2>Sign in to your account</h2>
+        <p class="auth-subtitle">Enter your details to continue.</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('login-password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+    </div>
+</section>
+
+<script>
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+{% endblock %}

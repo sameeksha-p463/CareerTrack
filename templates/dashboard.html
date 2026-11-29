@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Welcome {{session.get('student_name')}}</h1><h2>Your applications</h2>{% for a in applications %}<article class="panel"><h3>{{a.Role}}</h3><p>{{a.Company_Name}} — {{a.Status}}</p></article>{% else %}<p>You have not applied yet.</p>{% endfor %}{% endblock %}

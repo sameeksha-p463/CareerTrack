@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>My Notifications 🔔</h1>
+
+{% for n in notifications %}
+<div class="panel">
+    <h3>{{ n.Title }}</h3>
+    <p>{{ n.Message }}</p>
+    <small>{{ n.Created_At }}</small>
+
+    {% if not n.Is_Read %}
+        <p><strong>New notification</strong></p>
+
+        <form method="POST"
+              action="{{ url_for('mark_notification_read', notification_id=n.Notification_ID) }}">
+            <button type="submit">Mark as read</button>
+        </form>
+    {% else %}
+        <p>Read</p>
+    {% endif %}
+</div>
+{% else %}
+<p>You don't have any notifications yet.</p>
+{% endfor %}
+
+{% endblock %}

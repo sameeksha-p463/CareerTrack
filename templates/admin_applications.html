@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Application Tracking</h1>
+
+{% for a in applications %}
+<div class="panel">
+    <h3>{{ a.Name }}</h3>
+    <p>Email: {{ a.Email }}</p>
+    <p>Company: {{ a.Company_Name }}</p>
+    <p>Role: {{ a.Role }}</p>
+    <p>Current Status: <strong>{{ a.Status }}</strong></p>
+
+    <form method="POST"
+          action="{{ url_for('update_application_status', application_id=a.Application_ID) }}">
+
+        <label>Update Status</label>
+
+        <select name="status">
+            <option value="Applied">Applied</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Selected">Selected</option>
+        </select>
+
+        <button type="submit">Update Status</button>
+    </form>
+</div>
+{% else %}
+<p>No applications received yet.</p>
+{% endfor %}
+
+{% endblock %}

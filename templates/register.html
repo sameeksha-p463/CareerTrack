@@ -1,0 +1,180 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="auth-page register-page">
+
+    <div class="auth-info">
+        <span class="ct-tag">JOIN CAREERTRACK</span>
+        <h1>Take the first step towards your dream career.</h1>
+
+        <p>
+            Create your student account and start discovering
+            internships and job opportunities.
+        </p>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Build your profile</strong>
+                <p>Add your academic details.</p>
+            </div>
+        </div>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Discover opportunities</strong>
+                <p>Find suitable internships and jobs.</p>
+            </div>
+        </div>
+
+        <div class="auth-benefit">
+            <span>✓</span>
+            <div>
+                <strong>Track your career progress</strong>
+                <p>Stay updated about applications.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card register-card">
+        <div class="auth-logo">💼 CareerTrack</div>
+
+        <h2>Create your account</h2>
+        <p class="auth-subtitle">Fill in your details to get started.</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="form-group">
+                <label for="student-name">Full Name</label>
+                <input
+                    type="text"
+                    id="student-name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input
+                        type="text"
+                        id="department"
+                        name="department"
+                        placeholder="e.g. ECE"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester</label>
+                    <select id="semester" name="semester" required>
+                        <option value="">Select</option>
+                        <option value="1">1st Semester</option>
+                        <option value="2">2nd Semester</option>
+                        <option value="3">3rd Semester</option>
+                        <option value="4">4th Semester</option>
+                        <option value="5">5th Semester</option>
+                        <option value="6">6th Semester</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cgpa">CGPA</label>
+                <input
+                    type="number"
+                    id="cgpa"
+                    name="cgpa"
+                    placeholder="Enter your CGPA"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-password">Password</label>
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('register-password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    </div>
+
+</section>
+
+<script>
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.querySelector("form").addEventListener("submit", function(event) {
+    const password = document.getElementById("register-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    if (password !== confirmPassword) {
+        event.preventDefault();
+        alert("Passwords do not match. Please try again.");
+    }
+});
+</script>
+
+{% endblock %}
