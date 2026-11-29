@@ -9,8 +9,8 @@ from notification_utils import create_notification
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "local-demo-secret-change-before-deployment")
 
-ADMIN_EMAIL = "admin@careertrack.local"
-ADMIN_PASSWORD = "Admin@12345"
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
 
 # Student login protection
